@@ -146,6 +146,7 @@ function Sidebar({
   side = 'left',
   variant = 'sidebar',
   collapsible = 'offcanvas',
+  glass = false,
   className,
   children,
   dir,
@@ -154,6 +155,7 @@ function Sidebar({
   side?: 'left' | 'right';
   variant?: 'sidebar' | 'floating' | 'inset';
   collapsible?: 'offcanvas' | 'icon' | 'none';
+  glass?: boolean;
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
@@ -180,7 +182,7 @@ function Sidebar({
           data-sidebar='sidebar'
           data-slot='sidebar'
           data-mobile='true'
-          className='w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden'
+          className={cn('w-(--sidebar-width) p-0 text-sidebar-foreground [&>button]:hidden', glass ? 'border-border/60 bg-background/75 shadow-2xl shadow-black/10 backdrop-blur-2xl' : 'bg-sidebar')}
           style={
             {
               '--sidebar-width': SIDEBAR_WIDTH_MOBILE
@@ -235,7 +237,7 @@ function Sidebar({
         <div
           data-sidebar='sidebar'
           data-slot='sidebar-inner'
-          className='flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border'
+          className={cn('flex size-full flex-col group-data-[variant=floating]:rounded-2xl group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border', glass ? 'border border-border/60 bg-background/75 shadow-xl shadow-black/5 backdrop-blur-2xl' : 'bg-sidebar')}
         >
           {children}
         </div>
