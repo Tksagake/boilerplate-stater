@@ -639,3 +639,34 @@
     -webkit-text-fill-color: currentColor;
   }
 }
+
+
+/* Marketing landing page motion */
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.logo-marquee {
+  animation: logo-marquee 36s linear infinite;
+}
+@keyframes testimonial-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes testimonial-marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.testimonial-marquee {
+  animation: testimonial-marquee 48s linear infinite;
+}
+.testimonial-marquee-reverse {
+  animation: testimonial-marquee-reverse 54s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee,
+  .testimonial-marquee,
+  .testimonial-marquee-reverse {
+    animation: none;
+  }
+}
