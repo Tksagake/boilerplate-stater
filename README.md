@@ -90,7 +90,7 @@ A few things you can build with it:
 
 | Page                                                                                                                                                                  | Notes                                                                                                                                                                                |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Signup / Signin](https://go.clerk.com/ILdYhn7)                                                                                                                       | Email/password authentication handled by Supabase Auth. |
+| [Signup / Signin](/auth/sign-up)                                                                                                                       | Email/password authentication handled by Supabase Auth. |
 | [Dashboard Overview](https://shadcn-dashboard.kiranism.dev/dashboard)                                                                                                 | Cards and Recharts graphs. Parallel routes give each section its own loading and error state.                                                                                       |
 | [Product List (Table)](https://shadcn-dashboard.kiranism.dev/dashboard/product)                                                                                       | TanStack Table plus React Query (server prefetch, client cache) with nuqs URL state for search, filter, and pagination. `shallow: true` keeps interactions on the client.           |
 | [Create Product Form](https://shadcn-dashboard.kiranism.dev/dashboard/product/new)                                                                                    | TanStack Form and Zod with `useMutation` for create and update. Cache is invalidated on success.                                                                                    |
@@ -178,7 +178,7 @@ See `env.example.txt` for the variables you need. They cover authentication and 
 
 ##### Supabase setup
 
-For setting up Clerk auth (including organizations, workspaces, and teams), see [supabase_setup.md](./docs/supabase_setup.md).
+For setting up Supabase Auth, see [supabase_setup.md](./docs/supabase_setup.md).
 
 The app should now be running at http://localhost:3000.
 

@@ -143,7 +143,7 @@ export const billingInfoContent: InfobarContent = {
     {
       title: 'Billing Cost Structure',
       description:
-        "your billing provider costs 0.7% per transaction, plus transaction fees paid directly to Stripe. your billing provider is not the same as Stripe Billing - plans and pricing are managed through the application administration and won't sync with existing Stripe products. Clerk uses Stripe only for payment processing.",
+        "your billing provider costs 0.7% per transaction, plus transaction fees paid directly to Stripe. your billing provider is not the same as Stripe Billing - plans and pricing are managed through the application administration and won't sync with existing Stripe products. Your chosen billing provider handles payment processing.",
       links: []
     },
     {
