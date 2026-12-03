@@ -27,7 +27,7 @@ export default function SignUpViewPage() {
       password,
       options: {
         data: { full_name: fullName },
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/dashboard/overview`
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=/auth/email-confirmed`
       }
     });
     setIsSubmitting(false);
