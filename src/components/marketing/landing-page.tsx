@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
@@ -26,6 +26,23 @@ const principles = [
   { title: "Ambition: unlimited", body: "Sleep: a finite resource. The backlog has never heard of either constraint." },
 ];
 
+const ecosystem = ["Shopify", "Netflix", "Spotify", "Airbnb", "Dropbox", "Stripe", "Google", "Apple", "Meta", "Tesla", "Salesforce", "GitHub"];
+const teamMembers = [
+  { name: "Malcolm Sikolia", role: "Founder, Director & Everything Else", initials: "MS", detail: "Sets the direction, starts the projects and occasionally remembers to delegate." },
+  { name: "Future Malcolm", role: "Head of Delivery", initials: "FM", detail: "Has inherited an ambitious roadmap and would like present Malcolm to stop adding to it." },
+  { name: "QA Malcolm", role: "Chief Pixel Inspector", initials: "QA", detail: "Will notice the 2px misalignment, the broken hover state and the missing loading skeleton." },
+  { name: "Sleep", role: "Former Strategic Partner", initials: "Zz", detail: "Relationship currently on pause. Last seen waiting for one final commit." },
+];
+const testimonials = [
+  { name: "Future Malcolm", handle: "@futuremalcolm", quote: "I have reviewed the roadmap. It is ambitious. I have requested that present Malcolm stop adding things to it." },
+  { name: "GitHub", handle: "@github", quote: "Another repository? Of course. Would you like a README, a strategy document and twelve branches with that?" },
+  { name: "VS Code", handle: "@vscode", quote: "Malcolm has 47 tabs open. Three are terminals. One is a score editor. Nobody knows what the other 43 are doing." },
+  { name: "The Backlog", handle: "@thebacklog", quote: "I would like to be cleared. I have submitted this request several times. It keeps becoming a feature." },
+  { name: "The Sidebar", handle: "@thesidebar", quote: "I was moved 2 pixels to the left, then back, then redesigned. I have seen things." },
+  { name: "Sleep", handle: "@sleep", quote: "We used to be close. Then he said 'quick fix' at 11:48 PM." },
+];
+
+
 const plans = [
   { name: "The Starter Pack", description: "For people who have just met Malcolm and still think he has free time.", features: ["One ambitious idea", "Three GitHub repositories", "A half-finished Notion-style plan", "Unlimited 'quick questions'"], featured: false },
   { name: "The Multiverse", description: "For those who want the full multidisciplinary experience.", features: ["Vivace and music projects", "Software architecture opinions", "A bootcamp with 42 slides", "At least one rebrand"], featured: true },
@@ -46,27 +63,41 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 
 export default function MarketingLandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const { theme, setTheme } = useTheme();
-  const links = [["The lore", "#about"], ["Features", "#features"], ["Pricing", "#pricing"], ["FAQ", "#faq"]];
+  const links = [["The lore", "#about"], ["Features", "#features"], ["Team", "#team"], ["Testimonials", "#testimonials"], ["Operating system", "#operating-system"], ["Pricing", "#pricing"], ["FAQ", "#faq"]];
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-border/70 bg-background/85 px-4 py-3 shadow-sm backdrop-blur-xl sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Malcolm Sikolia home">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground"><IconMessageCircle size={21} stroke={2.2} /></span>
-            <span className="text-lg font-bold tracking-tight">Malcolm Sikolia<span className="text-primary">.</span></span>
-          </Link>
-          <div className="hidden items-center gap-8 md:flex">{links.map(([label, href]) => <a key={href} href={href} className="text-sm text-muted-foreground transition hover:text-foreground">{label}</a>)}</div>
-          <div className="hidden items-center gap-2 md:flex">
-            <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle colour theme" className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground">{theme === "dark" ? <IconSun size={19} /> : <IconMoon size={19} />}</button>
-            <Link href="/auth/sign-in" className="rounded-full px-4 py-2 text-sm font-medium transition hover:bg-muted">Log in</Link>
-            <Link href="/auth/sign-up" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90">Get started <IconArrowUpRight size={16} /></Link>
+      <header className="fixed inset-x-0 top-0 z-50 px-2">
+        <nav className="mx-auto w-full">
+          <div className={"mx-auto mt-2 max-w-6xl px-5 transition-all duration-300 sm:px-6 lg:px-12 " + (isScrolled ? "max-w-4xl rounded-full border border-border/70 bg-background/65 shadow-lg shadow-black/5 backdrop-blur-xl lg:px-6" : "bg-transparent")}>
+            <div className="relative flex flex-wrap items-center justify-between gap-4 py-2.5">
+              <div className="flex w-full items-center justify-between lg:w-auto">
+                <Link href="/" className="flex items-center gap-2.5" aria-label="Malcolm Sikolia home">
+                  <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground transition-transform duration-300 hover:rotate-[-8deg] hover:scale-105"><IconMessageCircle size={21} stroke={2.2} /></span>
+                  <span className="text-lg font-bold tracking-tight">Malcolm Sikolia<span className="text-primary">.</span></span>
+                </Link>
+                <button onClick={() => setMenuOpen(!menuOpen)} className="grid size-9 place-items-center rounded-full transition hover:bg-muted lg:hidden" aria-label="Toggle navigation">{menuOpen ? <IconX /> : <IconMenu2 />}</button>
+              </div>
+              <div className="absolute inset-0 m-auto hidden size-fit lg:block"><ul className="flex items-center gap-7">{links.map(([label, href]) => <li key={href}><a href={href} className="text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground">{label}</a></li>)}</ul></div>
+              <div className="hidden items-center gap-2 lg:flex">
+                <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle colour theme" className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground">{theme === "dark" ? <IconSun size={19} /> : <IconMoon size={19} />}</button>
+                <Link href="/auth/sign-in" className="rounded-full px-4 py-2 text-sm font-medium transition hover:bg-muted">Log in</Link>
+                <Link href="/auth/sign-up" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:opacity-90">Get started <IconArrowUpRight size={16} /></Link>
+              </div>
+            </div>
+            {menuOpen && <div className="border-t border-border/70 py-4 lg:hidden"><div className="flex flex-col gap-4">{links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="text-sm text-muted-foreground transition hover:text-foreground">{label}</a>)}<div className="flex items-center gap-4 border-t pt-4"><button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="text-sm text-muted-foreground">{theme === "dark" ? "Light mode" : "Dark mode"}</button><Link href="/auth/sign-in" className="text-sm">Log in</Link><Link href="/auth/sign-up" className="text-sm font-semibold text-primary">Create account <IconArrowUpRight className="inline" size={14} /></Link></div></div></div>}
           </div>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="grid size-9 place-items-center rounded-lg hover:bg-muted md:hidden" aria-label="Toggle navigation">{menuOpen ? <IconX /> : <IconMenu2 />}</button>
         </nav>
-        {menuOpen && <div className="mx-auto mt-2 max-w-7xl rounded-2xl border bg-background p-5 shadow-xl md:hidden"><div className="flex flex-col gap-4">{links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="text-sm text-muted-foreground">{label}</a>)}<div className="flex gap-3 border-t pt-4"><Link href="/auth/sign-in" className="text-sm">Log in</Link><Link href="/auth/sign-up" className="text-sm font-semibold text-primary">Create account <IconArrowUpRight className="inline" size={14} /></Link></div></div></div>}
       </header>
 
       <section className="relative px-5 pb-20 pt-36 sm:pt-44">
@@ -79,26 +110,62 @@ export default function MarketingLandingPage() {
             <Link href="/auth/sign-up" className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:opacity-90">Meet Malcolm Sikolia <IconArrowUpRight size={17} /></Link>
             <a href="#features" className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-background px-7 text-sm font-semibold transition hover:bg-muted"><IconPlayerPlay size={17} /> Explore the lore</a>
           </div>
-          <div className="mx-auto mt-16 max-w-5xl rounded-[28px] border border-border/80 bg-card p-2 shadow-2xl shadow-primary/10 sm:p-3">
+          <motion.div whileHover={{ y: -6, scale: 1.005 }} transition={{ type: "spring", stiffness: 240, damping: 22 }} className="mx-auto mt-16 max-w-5xl rounded-[28px] border border-border/80 bg-card p-2 shadow-2xl shadow-primary/10 transition-shadow duration-300 hover:shadow-primary/20 sm:p-3">
             <div className="overflow-hidden rounded-[20px] border border-border bg-muted/40">
               <div className="flex items-center gap-2 border-b border-border bg-background px-4 py-3"><span className="size-2.5 rounded-full bg-red-400/80" /><span className="size-2.5 rounded-full bg-amber-400/80" /><span className="size-2.5 rounded-full bg-emerald-400/80" /><span className="ml-3 text-xs text-muted-foreground">Malcolm's operating system</span></div>
               <div className="grid min-h-[310px] grid-cols-1 text-left sm:grid-cols-[190px_1fr]">
                 <aside className="hidden border-r border-border bg-background p-4 sm:block"><div className="mb-7 flex items-center gap-2 text-xs font-bold"><span className="grid size-6 place-items-center rounded-md bg-primary text-primary-foreground"><IconMessageCircle size={14} /></span> Malcolm Sikolia</div><p className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Workspace</p>{["Overview","Active tabs","Conversations","Tasks","Reports"].map((v,i)=><div key={v} className={`mb-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs ${i===0?"bg-primary/10 font-semibold text-primary":"text-muted-foreground"}`}><span className="size-1.5 rounded-full bg-current opacity-70" />{v}</div>)}</aside>
-                <div className="p-5 sm:p-7"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs text-muted-foreground">Current state of the operation</p><h3 className="mt-1 text-xl font-semibold">Good morning, Malcolm (you are the team)</h3></div><span className="rounded-full border bg-background px-3 py-1.5 text-[10px] text-muted-foreground">Live demonstration of overcommitment</span></div><div className="mt-6 grid gap-3 sm:grid-cols-3">{[["Open projects","24","+12% this week"],["Customers","1,284","Across your workspace"],["Unfinished ideas","08","Needs attention"]].map(([a,b,c])=><div key={a} className="rounded-xl border bg-background p-4"><p className="text-xs text-muted-foreground">{a}</p><p className="mt-2 text-2xl font-semibold tracking-tight">{b}</p><p className="mt-1 text-[10px] text-muted-foreground">{c}</p></div>)}</div><div className="mt-4 rounded-xl border bg-background p-4"><div className="mb-4 flex items-center justify-between"><p className="text-xs font-semibold">Recent questionable decisions</p><span className="text-[10px] text-primary">View all</span></div>{[["New project announced","Assigned to Future Malcolm"],["Added to the backlog","Next step added to customer record"],["Renamed the repository again","Contact information was refreshed"]].map(([a,b],i)=><div key={a} className="flex items-center gap-3 border-t py-3 first:border-0"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><IconMessageCircle size={15} /></span><div className="min-w-0"><p className="text-xs font-medium">{a}</p><p className="mt-0.5 truncate text-[10px] text-muted-foreground">{b}</p></div><span className="ml-auto text-[10px] text-muted-foreground">{["2m","18m","1h"][i]}</span></div>)}</div></div>
+                <div className="p-5 sm:p-7"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs text-muted-foreground">Current state of the operation</p><h3 className="mt-1 text-xl font-semibold">Good morning, Malcolm (you are the team)</h3></div><span className="rounded-full border bg-background px-3 py-1.5 text-[10px] text-muted-foreground">Live demonstration of overcommitment</span></div><div className="mt-6 grid gap-3 sm:grid-cols-3">{[["Open projects","24","+12% this week"],["Customers","1,284","Across your workspace"],["Unfinished ideas","08","Needs attention"]].map(([a,b,c])=><motion.div key={a} whileHover={{ y: -4 }} className="rounded-xl border bg-background p-4 transition-colors hover:border-primary/40"><p className="text-xs text-muted-foreground">{a}</p><p className="mt-2 text-2xl font-semibold tracking-tight">{b}</p><p className="mt-1 text-[10px] text-muted-foreground">{c}</p></motion.div>)}</div><div className="mt-4 rounded-xl border bg-background p-4"><div className="mb-4 flex items-center justify-between"><p className="text-xs font-semibold">Recent questionable decisions</p><span className="text-[10px] text-primary">View all</span></div>{[["New project announced","Assigned to Future Malcolm"],["Added to the backlog","Next step added to customer record"],["Renamed the repository again","Contact information was refreshed"]].map(([a,b],i)=><div key={a} className="flex items-center gap-3 border-t py-3 first:border-0"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><IconMessageCircle size={15} /></span><div className="min-w-0"><p className="text-xs font-medium">{a}</p><p className="mt-0.5 truncate text-[10px] text-muted-foreground">{b}</p></div><span className="ml-auto text-[10px] text-muted-foreground">{["2m","18m","1h"][i]}</span></div>)}</div></div>
               </div>
             </div>
-          </div>
+          </motion.div>
           <p className="mt-5 text-xs text-muted-foreground">A highly scientific illustration · Numbers are made up, the chaos is not</p>
         </motion.div>
       </section>
 
+      <section aria-label="Technology ecosystem" className="relative overflow-hidden pb-14 pt-8 sm:pb-20">
+        <div className="mx-auto max-w-6xl px-5 text-center">
+          <p className="mb-8 text-sm font-medium text-muted-foreground">Tools used by teams at leading companies worldwide</p>
+          <div className="relative overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent sm:w-28" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background to-transparent sm:w-28" />
+            <div className="logo-marquee flex w-max items-center gap-4 py-2 hover:[animation-play-state:paused]">{[...ecosystem, ...ecosystem].map((name, index) => <div key={index} className="group flex h-16 w-40 shrink-0 items-center justify-center gap-3 rounded-xl border border-transparent px-5 opacity-55 grayscale transition-all duration-300 hover:border-border hover:bg-card hover:opacity-100 hover:grayscale-0"><span className="grid size-8 place-items-center rounded-lg bg-muted text-xs font-black tracking-tight transition-colors group-hover:bg-primary group-hover:text-primary-foreground">{name.slice(0,2).toUpperCase()}</span><span className="whitespace-nowrap text-base font-semibold tracking-tight">{name}</span></div>)}</div>
+          </div>
+        </div>
+      </section>
+
       <section id="about" className="border-y border-border/70 bg-muted/25 px-5 py-12"><div className="mx-auto grid max-w-6xl gap-8 text-center sm:grid-cols-3 sm:text-left"><div className="flex items-center justify-center gap-3 sm:justify-start"><IconWorld className="text-primary" size={23} /><div><p className="text-sm font-semibold">One hundred directions</p><p className="text-xs text-muted-foreground">Somewhere in 19 browser tabs</p></div></div><div className="flex items-center justify-center gap-3 sm:justify-start"><IconUsers className="text-primary" size={23} /><div><p className="text-sm font-semibold">A team of one (send help)</p><p className="text-xs text-muted-foreground">Malcolm owns everything</p></div></div><div className="flex items-center justify-center gap-3 sm:justify-start"><IconChartBar className="text-primary" size={23} /><div><p className="text-sm font-semibold">Optimism in dashboard form</p><p className="text-xs text-muted-foreground">See what needs attention</p></div></div></div></section>
 
-      <section id="features" className="px-5 py-24 sm:py-32"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="The many side quests" title="Less sleep. More repositories." description="A small sample of the many talents, habits and questionable decisions that make up this particular multidisciplinary operation." /><div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">{features.map((feature,i)=><motion.article key={feature.title} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.06}} className="group bg-background p-8 transition hover:bg-muted/40 sm:p-9"><span className="mb-7 grid size-11 place-items-center rounded-xl border border-primary/15 bg-primary/5 text-primary transition group-hover:scale-105"><feature.icon size={22} stroke={1.8} /></span><h3 className="text-lg font-semibold tracking-tight">{feature.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{feature.body}</p></motion.article>)}</div></div></section>
+      <section id="features" className="px-5 py-24 sm:py-32"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="The many side quests" title="Less sleep. More repositories." description="A small sample of the many talents, habits and questionable decisions that make up this particular multidisciplinary operation." /><div className="grid overflow-hidden rounded-3xl border border-border md:grid-cols-2 lg:grid-cols-3">{features.map((feature,i)=><motion.article key={feature.title} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:0.25}} transition={{duration:.55,delay:i*.09,ease:[.22,1,.36,1]}} className={"group/feature relative flex min-h-64 flex-col border-border px-8 py-10 transition-colors duration-300 hover:bg-muted/35 " + (i%3!==2?"lg:border-r ":"") + (i<3?"lg:border-b":"")}><div className={"pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/feature:opacity-100 " + (i<3?"bg-gradient-to-t from-primary/10 to-transparent":"bg-gradient-to-b from-primary/10 to-transparent")} /><span className="relative z-10 mb-7 grid size-11 place-items-center rounded-xl border border-primary/15 bg-primary/5 text-primary transition duration-300 group-hover/feature:scale-110 group-hover/feature:bg-primary group-hover/feature:text-primary-foreground"><feature.icon size={22} stroke={1.8} /></span><h3 className="relative z-10 text-lg font-semibold tracking-tight transition-transform duration-300 group-hover/feature:translate-x-1">{feature.title}</h3><p className="relative z-10 mt-3 max-w-xs text-sm leading-6 text-muted-foreground">{feature.body}</p><span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary transition-all duration-500 group-hover/feature:w-full" /></motion.article>)}</div></div></section>
 
       <section className="bg-foreground px-5 py-24 text-background sm:py-28"><div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[.9fr_1.1fr]"><div><p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-primary-foreground/60">A better rhythm</p><h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">He could have picked one thing. He did not.</h2><p className="mt-5 max-w-lg text-sm leading-7 text-background/65 sm:text-base">From music notation to database schemas, Malcolm likes turning complicated things into systems. Then he starts another system.</p><Link href="/auth/sign-up" className="mt-8 inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground transition hover:opacity-90">Get started <IconArrowUpRight size={16} /></Link></div><div className="grid gap-3 sm:grid-cols-2"><div className="rounded-2xl border border-background/15 bg-background/5 p-6 sm:translate-y-8"><IconMessageCircle className="mb-8 text-background/70" size={25}/><p className="text-2xl font-semibold">Context</p><p className="mt-2 text-sm leading-6 text-background/60">The conversation and customer details stay connected.</p></div><div className="rounded-2xl border border-background/15 bg-background/5 p-6"><IconRoute className="mb-8 text-background/70" size={25}/><p className="text-2xl font-semibold">Continuity</p><p className="mt-2 text-sm leading-6 text-background/60">Make the next step easier to see and own.</p></div></div></div></section>
 
-      <section id="testimonials" className="px-5 py-24 sm:py-32"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="The Malcolm operating system" title="Somehow, it all connects." description="There is a method to the madness. We are still waiting for the documentation."/><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{principles.map((item)=><article key={item.title} className="rounded-2xl border bg-card p-6"><span className="mb-7 grid size-10 place-items-center rounded-xl bg-primary/10 text-primary"><IconCheck size={19}/></span><h3 className="text-base font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{item.body}</p></article>)}</div></div></section>
+      <section id="operating-system" className="px-5 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="The Malcolm operating system" title="Somehow, it all connects." description="There is a method to the madness. We are still waiting for the documentation." />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{principles.map((item,i)=><motion.article key={item.title} initial={{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.5,delay:i*.1}} whileHover={{y:-8}} className="group relative overflow-hidden rounded-2xl border bg-card p-6 transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/10"><div className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-primary/10 blur-2xl transition-transform duration-500 group-hover:scale-150" /><span className="relative mb-7 grid size-10 place-items-center rounded-xl bg-primary/10 text-primary transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110"><IconCheck size={19}/></span><h3 className="relative text-base font-semibold">{item.title}</h3><p className="relative mt-3 text-sm leading-6 text-muted-foreground">{item.body}</p><span className="absolute bottom-0 left-0 h-1 w-0 bg-primary transition-all duration-500 group-hover:w-full" /></motion.article>)}</div>
+        </div>
+      </section>
+
+      <section id="team" className="bg-muted/25 px-5 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="The people behind the operation" title="Meet our amazing team." description="A lean, highly specialised team. Some members are more theoretical than others." />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{teamMembers.map((member,i)=><motion.article key={member.name} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.55,delay:i*.12}} whileHover={{y:-8}} className="group rounded-2xl border bg-card p-6 text-center shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"><div className="mx-auto mb-5 grid size-28 place-items-center rounded-full border-4 border-background bg-gradient-to-br from-primary/20 via-primary/10 to-muted text-2xl font-bold tracking-tight text-primary shadow-inner transition-transform duration-500 group-hover:rotate-3 group-hover:scale-105">{member.initials}</div><h3 className="text-lg font-bold tracking-tight">{member.name}</h3><p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary">{member.role}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{member.detail}</p></motion.article>)}</div>
+          <p className="mt-8 text-center text-xs text-muted-foreground">Team size: technically four. Payroll department: still investigating.</p>
+        </div>
+      </section>
+
+      <section id="testimonials" className="overflow-hidden px-5 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeading eyebrow="Independent feedback (allegedly)" title="What our customers say." description="A collection of observations from the people, platforms and future versions of Malcolm most affected by his decisions." />
+          <p className="mb-8 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Fictional testimonials. Uncomfortably familiar patterns.</p>
+          <div className="relative flex flex-col gap-4">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent sm:w-28" /><div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent sm:w-28" />
+            <div className="testimonial-marquee flex w-max gap-4 hover:[animation-play-state:paused]">{[...testimonials.slice(0,3),...testimonials.slice(0,3)].map((item,i)=><figure key={i} className="w-[min(82vw,360px)] shrink-0 rounded-2xl border bg-card p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1"><div className="mb-4 flex items-center gap-3"><div className="grid size-10 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">{item.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div><figcaption className="text-sm font-semibold">{item.name}</figcaption><p className="text-xs text-muted-foreground">{item.handle}</p></div><span className="ml-auto text-primary">✳</span></div><blockquote className="text-sm leading-6 text-muted-foreground">“{item.quote}”</blockquote></figure>)}</div>
+            <div className="testimonial-marquee-reverse flex w-max gap-4 hover:[animation-play-state:paused]">{[...testimonials.slice(3),...testimonials.slice(3)].map((item,i)=><figure key={i} className="w-[min(82vw,360px)] shrink-0 rounded-2xl border bg-card p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1"><div className="mb-4 flex items-center gap-3"><div className="grid size-10 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">{item.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div><figcaption className="text-sm font-semibold">{item.name}</figcaption><p className="text-xs text-muted-foreground">{item.handle}</p></div><span className="ml-auto text-primary">✳</span></div><blockquote className="text-sm leading-6 text-muted-foreground">“{item.quote}”</blockquote></figure>)}</div>
+          </div>
+        </div>
+      </section>
 
       <section id="pricing" className="bg-muted/30 px-5 py-24 sm:py-32"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Pricing the personality" title="Three plans. None include a guaranteed bedtime." description="Prices are confidential because even Malcolm has not figured out what this should cost. Payment accepted in coffee, clean commits and patience."/><div className="grid gap-4 lg:grid-cols-3">{plans.map(plan=><article key={plan.name} className={`relative flex flex-col rounded-2xl border p-7 ${plan.featured?"border-primary bg-background shadow-xl shadow-primary/10":"bg-card"}`}>{plan.featured&&<span className="absolute right-5 top-5 rounded-full bg-primary px-3 py-1 text-[10px] font-semibold text-primary-foreground">POPULAR</span>}<h3 className="text-xl font-semibold">{plan.name}</h3><p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">{plan.description}</p><p className="mt-6 text-3xl font-semibold tracking-tight">Let's negotiate</p><p className="mt-1 text-xs text-muted-foreground">Subject to scope creep</p><Link href="/auth/sign-up" className={`mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-full text-sm font-semibold transition ${plan.featured?"bg-primary text-primary-foreground hover:opacity-90":"border bg-background hover:bg-muted"}`}>Choose your adventure <IconArrowUpRight size={16}/></Link><div className="my-6 border-t"/><p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Included in the chaos</p><ul className="space-y-3">{plan.features.map(item=><li key={item} className="flex gap-2 text-sm"><IconCheck className="shrink-0 text-primary" size={17}/>{item}</li>)}</ul></article>)}</div></div></section>
 
