@@ -262,13 +262,11 @@ NEXT_PUBLIC_SENTRY_DISABLED="false"  # Set to "true" to disable in dev
 
 ## Theming System
 
-The project uses a sophisticated multi-theme system with 10 built-in themes:
+The project uses a multi-theme system with 8 built-in themes:
 
 - `vercel` (default)
-- `claude`
 - `discord`
 - `supabase`
-- `light-green`
 - `astro-vista`
 - `whatsapp`
 - `meta`
