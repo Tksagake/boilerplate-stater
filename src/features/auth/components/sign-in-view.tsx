@@ -50,7 +50,7 @@ export default function SignInViewPage() {
           </div>
           <form onSubmit={handleSubmit} className='space-y-4'>
             <div className='space-y-2'><Label htmlFor='email'>Email</Label><Input id='email' type='email' autoComplete='email' required value={email} onChange={(event) => setEmail(event.target.value)} /></div>
-            <div className='space-y-2'><Label htmlFor='password'>Password</Label><Input id='password' type='password' autoComplete='current-password' required value={password} onChange={(event) => setPassword(event.target.value)} /></div>
+            <div className='space-y-2'><div className='flex items-center justify-between'><Label htmlFor='password'>Password</Label><Link href='/auth/forgot-password' className='text-muted-foreground text-xs underline underline-offset-4 hover:text-foreground'>Forgot password?</Link></div><Input id='password' type='password' autoComplete='current-password' required value={password} onChange={(event) => setPassword(event.target.value)} /></div>
             {error && <p role='alert' className='text-destructive text-sm'>{error}</p>}
             <Button type='submit' className='w-full' disabled={isSubmitting}>{isSubmitting ? 'Signing in…' : 'Sign in'}</Button>
           </form>
