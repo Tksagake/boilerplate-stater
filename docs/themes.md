@@ -393,7 +393,7 @@ These can be omitted if not needed:
 
 ## Example: Complete Theme
 
-See `src/styles/themes/claude.css` for a complete example with all tokens defined.
+See `src/styles/themes/vercel.css` for a complete example with all tokens defined.
 
 ## Example: Minimal Theme
 
@@ -568,7 +568,7 @@ The `nzumari` theme uses `DM Sans` for its interface and `Playfair Display` for 
 
 ## Reference Files
 
-- **Complete theme example**: `src/styles/themes/claude.css`
+- **Complete theme example**: `src/styles/themes/vercel.css`
 - **Theme aggregator**: `src/styles/theme.css`
 - **Theme selector component**: `src/components/themes/theme-selector.tsx`
 - **Theme provider**: `src/components/themes/active-theme.tsx`
