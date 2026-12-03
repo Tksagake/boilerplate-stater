@@ -1,8 +1,5 @@
-import { createClient } from '@/lib/supabase/server';
-import { redirect } from 'next/navigation';
+import MarketingLandingPage from '@/components/marketing/landing-page';
 
-export default async function Page() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  redirect(user ? '/dashboard/overview' : '/auth/sign-in');
+export default function Page() {
+  return <MarketingLandingPage />;
 }
