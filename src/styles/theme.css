@@ -1,5 +1,4 @@
 /* Import individual theme files */
-@import './themes/claude.css';
 @import './themes/discord.css';
 @import './themes/supabase.css';
 @import './themes/vercel.css';
