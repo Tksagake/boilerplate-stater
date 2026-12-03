@@ -1,6 +1,7 @@
 import {
   Architects_Daughter,
   DM_Sans,
+  DM_Serif_Display,
   Fira_Code,
   Geist,
   Geist_Mono,
@@ -70,6 +71,12 @@ const fontDMSans = DM_Sans({
   variable: '--font-dm-sans'
 });
 
+const fontDmSerifDisplay = DM_Serif_Display({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-dm-serif-display'
+});
+
 const fontFiraCode = Fira_Code({
   subsets: ['latin'],
   variable: '--font-fira-code'
@@ -113,6 +120,7 @@ export const fontVariables = cn(
   fontInter.variable,
   fontArchitectsDaughter.variable,
   fontDMSans.variable,
+  fontDmSerifDisplay.variable,
   fontFiraCode.variable,
   fontOutfit.variable,
   fontSpaceMono.variable,
