@@ -16,7 +16,7 @@ COPY package.json bun.lock* ./
 
 # Install dependencies
 RUN --mount=type=cache,target=/root/.bun/install/cache \
-    bun install --no-save
+    bun install --no-save --frozen-lockfile
 
 # ============================================
 # Stage 2: Build the Next.js application
