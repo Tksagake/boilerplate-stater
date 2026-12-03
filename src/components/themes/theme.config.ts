@@ -6,10 +6,6 @@ export const DEFAULT_THEME = 'vercel';
 
 export const THEMES = [
   {
-    name: 'Claude',
-    value: 'claude'
-  },
-  {
     name: 'Discord',
     value: 'discord'
   },
