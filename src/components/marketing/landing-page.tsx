@@ -26,7 +26,18 @@ const principles = [
   { title: "Ambition: unlimited", body: "Sleep: a finite resource. The backlog has never heard of either constraint." },
 ];
 
-const ecosystem = ["Shopify", "Netflix", "Spotify", "Airbnb", "Dropbox", "Stripe", "Google", "Apple", "Meta", "Tesla", "Salesforce", "GitHub"];
+const ecosystem = [
+  { name: "GitHub", tag: "Where ideas go to multiply", mark: "GH" },
+  { name: "VS Code", tag: "47 tabs. Still looking.", mark: "</>" },
+  { name: "Bun", tag: "Fast runtime. Slow decisions.", mark: "B" },
+  { name: "Supabase", tag: "RLS: Malcolm's trust issues", mark: "SB" },
+  { name: "MuseScore", tag: "One more notation fix", mark: "♪" },
+  { name: "Google Drive", tag: "Final_FINAL_v7_revised", mark: "GD" },
+  { name: "ChatGPT", tag: "The unpaid project manager", mark: "AI" },
+  { name: "Caffeine", tag: "Chief operating fluid", mark: "☕" },
+  { name: "Future Malcolm", tag: "Expected to finish everything", mark: "FM" },
+  { name: "Sleep", tag: "Last seen: 2023", mark: "Zz" },
+];
 const teamMembers = [
   { name: "Malcolm Sikolia", role: "Founder, Director & Everything Else", initials: "MS", detail: "Sets the direction, starts the projects and occasionally remembers to delegate." },
   { name: "Future Malcolm", role: "Head of Delivery", initials: "FM", detail: "Has inherited an ambitious roadmap and would like present Malcolm to stop adding to it." },
@@ -158,11 +169,12 @@ export default function MarketingLandingPage() {
 
       <section aria-label="Technology ecosystem" className="relative overflow-hidden pb-14 pt-8 sm:pb-20">
         <div className="mx-auto max-w-6xl px-5 text-center">
-          <p className="mb-8 text-sm font-medium text-muted-foreground">Tools used by teams at leading companies worldwide</p>
+          <p className="mb-2 text-sm font-semibold text-foreground">The actual tech stack (plus a few coping mechanisms)</p>
+          <p className="mb-8 text-xs text-muted-foreground">No corporate endorsements. Just the things keeping this operation vaguely operational.</p>
           <div className="relative overflow-hidden">
             <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent sm:w-28" />
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background to-transparent sm:w-28" />
-            <div className="logo-marquee flex w-max items-center gap-4 py-2 hover:[animation-play-state:paused]">{[...ecosystem, ...ecosystem].map((name, index) => <div key={index} className="group flex h-16 w-40 shrink-0 items-center justify-center gap-3 rounded-xl border border-transparent px-5 opacity-55 grayscale transition-all duration-300 hover:border-border hover:bg-card hover:opacity-100 hover:grayscale-0"><span className="grid size-8 place-items-center rounded-lg bg-muted text-xs font-black tracking-tight transition-colors group-hover:bg-primary group-hover:text-primary-foreground">{name.slice(0,2).toUpperCase()}</span><span className="whitespace-nowrap text-base font-semibold tracking-tight">{name}</span></div>)}</div>
+            <div className="logo-marquee flex w-max items-center gap-4 py-2 hover:[animation-play-state:paused]">{[...ecosystem, ...ecosystem].map((item, index) => <div key={index} className="group flex h-[76px] w-56 shrink-0 flex-col justify-center gap-1 rounded-xl border border-border/70 bg-card/60 px-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-card hover:shadow-lg hover:shadow-primary/5"><div className="flex items-center gap-3"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-xs font-black tracking-tight text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">{item.mark}</span><span className="whitespace-nowrap text-sm font-bold tracking-tight">{item.name}</span></div><span className="pl-11 text-[11px] text-muted-foreground">{item.tag}</span></div>)}</div>
           </div>
         </div>
       </section>
