@@ -318,10 +318,7 @@ export const fontVariables = cn(
 - You can use any Google Font available in `next/font/google`
 - Check existing fonts in `font.config.ts` before adding new ones - you might be able to reuse them
 
-**Example:** The `notebook` theme uses `Architects Daughter`:
-
-- Imported in `font.config.ts` as `Architects_Daughter`
-- Used in `notebook.css` as `'Architects Daughter'` (with quotes and space)
+**Examples:** The `vivace` theme uses the preloaded `Instrument Sans` family, while `nzumari` uses `DM Sans` with `Playfair Display` for its serif accent. Both are configured in `font.config.ts` and selected through CSS variables in their theme files.
 
 ### Step 6: Set as Default Theme (Optional)
 
@@ -556,34 +553,18 @@ export const fontVariables = cn(
 - **Automatic application**: Font variables are automatically applied to the body element via `layout.tsx`
 - **Available fonts**: Check [Next.js Font Optimization](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) for available Google Fonts
 
-### Example: Notebook Theme
+### Example: Brand-specific typography
 
-The `notebook` theme uses `Architects Daughter`:
-
-**In `font.config.ts`:**
-
-```typescript
-import { Architects_Daughter } from 'next/font/google';
-
-const fontArchitectsDaughter = Architects_Daughter({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-architects-daughter'
-});
-
-export const fontVariables = cn(
-  // ... other fonts
-  fontArchitectsDaughter.variable
-);
-```
-
-**In `notebook.css`:**
+The `vivace` theme uses `Instrument Sans` for its interface typography and `Merriweather` as its serif family:
 
 ```css
-[data-theme='notebook'] {
-  --font-sans: 'Architects Daughter', sans-serif;
+[data-theme='vivace'] {
+  --font-sans: var(--font-instrument), sans-serif;
+  --font-serif: var(--font-merriweather), Georgia, serif;
 }
 ```
+
+The `nzumari` theme uses `DM Sans` for its interface and `Playfair Display` for editorial accents. These fonts are already loaded in `font.config.ts`, so no additional font imports are required.
 
 ## Reference Files
 
