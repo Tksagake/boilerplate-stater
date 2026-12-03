@@ -61,8 +61,6 @@ docs/
 prettier.config.*
 .eslintrc*
 eslint.config.*
-husky/
-.husky/
 
 # OS junk
 .DS_Store
