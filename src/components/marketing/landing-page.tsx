@@ -84,7 +84,7 @@ export default function MarketingLandingPage() {
             animate={isScrolled ? {
               maxWidth: "56rem",
               borderRadius: "9999px",
-              backgroundColor: "var(--background)",
+              backgroundColor: "color-mix(in srgb, var(--background) 72%, transparent)",
               borderColor: "var(--border)",
               borderWidth: "1px",
               backdropFilter: "blur(18px)",
@@ -194,6 +194,7 @@ export default function MarketingLandingPage() {
             <SectionHeading eyebrow="Independent feedback (allegedly)" title="What our customers say." description="A collection of observations from the people, platforms and future versions of Malcolm most affected by his decisions." />
             <p className="mb-8 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Fictional testimonials. Uncomfortably familiar patterns.</p>
           </motion.div>
+          <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
           <div className="relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden">
             <div className="group flex w-full gap-8 overflow-hidden p-2 [--duration:34s] [--gap:2rem]">
               {[0,1,2,3].map((copy) => <div key={copy} className="malcolm-marquee-track flex shrink-0 justify-around gap-8" aria-hidden={copy>0}>
@@ -214,6 +215,7 @@ export default function MarketingLandingPage() {
             <div className="from-background pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 bg-gradient-to-r" />
             <div className="from-background pointer-events-none absolute inset-y-0 right-0 z-10 w-1/4 bg-gradient-to-l" />
           </div>
+          </motion.div>
         </div>
       </section>
 
