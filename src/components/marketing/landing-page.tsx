@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import {
   IconArrowUpRight, IconBolt, IconChartBar, IconCheck, IconChevronDown,
@@ -77,13 +77,44 @@ export default function MarketingLandingPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 px-2">
+      <motion.header className="fixed inset-x-0 top-0 z-50 px-2" initial={false}>
         <nav className="mx-auto w-full">
-          <div className={"mx-auto mt-2 max-w-6xl px-5 transition-all duration-300 sm:px-6 lg:px-12 " + (isScrolled ? "max-w-4xl rounded-full border border-border/70 bg-background/65 shadow-lg shadow-black/5 backdrop-blur-xl lg:px-6" : "bg-transparent")}>
+          <motion.div
+            initial={false}
+            animate={isScrolled ? {
+              maxWidth: "56rem",
+              borderRadius: "9999px",
+              backgroundColor: "var(--background)",
+              borderColor: "var(--border)",
+              borderWidth: "1px",
+              backdropFilter: "blur(18px)",
+              boxShadow: "0 12px 36px rgba(0,0,0,0.09)",
+              paddingLeft: "1.5rem",
+              paddingRight: "1.5rem",
+              paddingTop: "0.15rem",
+              paddingBottom: "0.15rem",
+              y: 0
+            } : {
+              maxWidth: "72rem",
+              borderRadius: "1rem",
+              backgroundColor: "rgba(0,0,0,0)",
+              borderColor: "rgba(0,0,0,0)",
+              borderWidth: "1px",
+              backdropFilter: "blur(0px)",
+              boxShadow: "0 0px 0px rgba(0,0,0,0)",
+              paddingLeft: "1.5rem",
+              paddingRight: "1.5rem",
+              paddingTop: "0.15rem",
+              paddingBottom: "0.15rem",
+              y: 0
+            }}
+            transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.8 }}
+            className="mx-auto mt-2 border"
+          >
             <div className="relative flex flex-wrap items-center justify-between gap-4 py-2.5">
               <div className="flex w-full items-center justify-between lg:w-auto">
                 <Link href="/" className="flex items-center gap-2.5" aria-label="Malcolm Sikolia home">
-                  <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground transition-transform duration-300 hover:rotate-[-8deg] hover:scale-105"><IconMessageCircle size={21} stroke={2.2} /></span>
+                  <motion.span animate={{ rotate: isScrolled ? -4 : 0, scale: isScrolled ? 0.94 : 1 }} transition={{ type: "spring", stiffness: 300, damping: 20 }} className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground"><IconMessageCircle size={21} stroke={2.2} /></motion.span>
                   <span className="text-lg font-bold tracking-tight">Malcolm Sikolia<span className="text-primary">.</span></span>
                 </Link>
                 <button onClick={() => setMenuOpen(!menuOpen)} className="grid size-9 place-items-center rounded-full transition hover:bg-muted lg:hidden" aria-label="Toggle navigation">{menuOpen ? <IconX /> : <IconMenu2 />}</button>
@@ -95,10 +126,12 @@ export default function MarketingLandingPage() {
                 <Link href="/auth/sign-up" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:opacity-90">Get started <IconArrowUpRight size={16} /></Link>
               </div>
             </div>
-            {menuOpen && <div className="border-t border-border/70 py-4 lg:hidden"><div className="flex flex-col gap-4">{links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="text-sm text-muted-foreground transition hover:text-foreground">{label}</a>)}<div className="flex items-center gap-4 border-t pt-4"><button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="text-sm text-muted-foreground">{theme === "dark" ? "Light mode" : "Dark mode"}</button><Link href="/auth/sign-in" className="text-sm">Log in</Link><Link href="/auth/sign-up" className="text-sm font-semibold text-primary">Create account <IconArrowUpRight className="inline" size={14} /></Link></div></div></div>}
-          </div>
+            <AnimatePresence initial={false}>
+              {menuOpen && <motion.div key="mobile-menu" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden border-t border-border/70 py-4 lg:hidden"><div className="flex flex-col gap-4">{links.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="text-sm text-muted-foreground transition hover:text-foreground">{label}</a>)}<div className="flex items-center gap-4 border-t pt-4"><button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="text-sm text-muted-foreground">{theme === "dark" ? "Light mode" : "Dark mode"}</button><Link href="/auth/sign-in" className="text-sm">Log in</Link><Link href="/auth/sign-up" className="text-sm font-semibold text-primary">Create account <IconArrowUpRight className="inline" size={14} /></Link></div></div></motion.div>}
+            </AnimatePresence>
+          </motion.div>
         </nav>
-      </header>
+      </motion.header>
 
       <section className="relative px-5 pb-20 pt-36 sm:pt-44">
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[620px] bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-primary/10 via-background to-background" />
@@ -157,12 +190,29 @@ export default function MarketingLandingPage() {
 
       <section id="testimonials" className="overflow-hidden px-5 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading eyebrow="Independent feedback (allegedly)" title="What our customers say." description="A collection of observations from the people, platforms and future versions of Malcolm most affected by his decisions." />
-          <p className="mb-8 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Fictional testimonials. Uncomfortably familiar patterns.</p>
-          <div className="relative flex flex-col gap-4">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent sm:w-28" /><div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent sm:w-28" />
-            <div className="testimonial-marquee flex w-max gap-4 hover:[animation-play-state:paused]">{[...testimonials.slice(0,3),...testimonials.slice(0,3)].map((item,i)=><figure key={i} className="w-[min(82vw,360px)] shrink-0 rounded-2xl border bg-card p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1"><div className="mb-4 flex items-center gap-3"><div className="grid size-10 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">{item.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div><figcaption className="text-sm font-semibold">{item.name}</figcaption><p className="text-xs text-muted-foreground">{item.handle}</p></div><span className="ml-auto text-primary">✳</span></div><blockquote className="text-sm leading-6 text-muted-foreground">“{item.quote}”</blockquote></figure>)}</div>
-            <div className="testimonial-marquee-reverse flex w-max gap-4 hover:[animation-play-state:paused]">{[...testimonials.slice(3),...testimonials.slice(3)].map((item,i)=><figure key={i} className="w-[min(82vw,360px)] shrink-0 rounded-2xl border bg-card p-5 shadow-sm transition-transform duration-300 hover:-translate-y-1"><div className="mb-4 flex items-center gap-3"><div className="grid size-10 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">{item.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div><figcaption className="text-sm font-semibold">{item.name}</figcaption><p className="text-xs text-muted-foreground">{item.handle}</p></div><span className="ml-auto text-primary">✳</span></div><blockquote className="text-sm leading-6 text-muted-foreground">“{item.quote}”</blockquote></figure>)}</div>
+          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+            <SectionHeading eyebrow="Independent feedback (allegedly)" title="What our customers say." description="A collection of observations from the people, platforms and future versions of Malcolm most affected by his decisions." />
+            <p className="mb-8 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Fictional testimonials. Uncomfortably familiar patterns.</p>
+          </motion.div>
+          <div className="relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden">
+            <div className="group flex w-full gap-8 overflow-hidden p-2 [--duration:34s] [--gap:2rem]">
+              {[0,1,2,3].map((copy) => <div key={copy} className="malcolm-marquee-track flex shrink-0 justify-around gap-8" aria-hidden={copy>0}>
+                {testimonials.slice(0,3).map((item,i)=><motion.figure key={item.handle + copy} whileHover={{ y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 280, damping: 22 }} className="relative h-full w-[min(78vw,340px)] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-border/80 bg-muted/40 p-5 shadow-sm transition-colors hover:border-primary/40 hover:bg-card">
+                  <div className="flex flex-row items-center gap-3"><div className="grid size-12 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-bold text-primary">{item.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div className="min-w-0"><figcaption className="truncate text-sm font-semibold">{item.name}</figcaption><p className="text-xs text-muted-foreground">{item.handle}</p></div><span className="ml-auto text-primary">✳</span></div>
+                  <blockquote className="mt-3 text-sm leading-6 text-muted-foreground">“{item.quote}”</blockquote>
+                </motion.figure>)}
+              </div>)}
+            </div>
+            <div className="group flex w-full gap-8 overflow-hidden p-2 [--duration:39s] [--gap:2rem]">
+              {[0,1,2,3].map((copy) => <div key={copy} className="malcolm-marquee-track-reverse flex shrink-0 justify-around gap-8" aria-hidden={copy>0}>
+                {testimonials.slice(3).map((item,i)=><motion.figure key={item.handle + copy} whileHover={{ y: -5, scale: 1.015 }} transition={{ type: "spring", stiffness: 280, damping: 22 }} className="relative h-full w-[min(78vw,340px)] shrink-0 cursor-pointer overflow-hidden rounded-xl border border-border/80 bg-muted/40 p-5 shadow-sm transition-colors hover:border-primary/40 hover:bg-card">
+                  <div className="flex flex-row items-center gap-3"><div className="grid size-12 shrink-0 place-items-center rounded-full bg-primary/10 text-sm font-bold text-primary">{item.name.split(" ").map(n=>n[0]).join("").slice(0,2)}</div><div className="min-w-0"><figcaption className="truncate text-sm font-semibold">{item.name}</figcaption><p className="text-xs text-muted-foreground">{item.handle}</p></div><span className="ml-auto text-primary">✳</span></div>
+                  <blockquote className="mt-3 text-sm leading-6 text-muted-foreground">“{item.quote}”</blockquote>
+                </motion.figure>)}
+              </div>)}
+            </div>
+            <div className="from-background pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 bg-gradient-to-r" />
+            <div className="from-background pointer-events-none absolute inset-y-0 right-0 z-10 w-1/4 bg-gradient-to-l" />
           </div>
         </div>
       </section>
