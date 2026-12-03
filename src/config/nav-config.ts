@@ -106,7 +106,7 @@ export const navGroups: NavGroup[] = [
     items: [
       {
         title: 'Forms',
-        url: '#',
+        url: '/dashboard/forms/basic',
         icon: 'forms',
         isActive: true,
         items: [
@@ -154,7 +154,7 @@ export const navGroups: NavGroup[] = [
     items: [
       {
         title: 'Pro',
-        url: '#',
+        url: '/dashboard/exclusive',
         icon: 'pro',
         isActive: false,
         items: [
@@ -168,7 +168,7 @@ export const navGroups: NavGroup[] = [
       },
       {
         title: 'Account',
-        url: '#',
+        url: '/dashboard/profile',
         icon: 'account',
         isActive: true,
         items: [
