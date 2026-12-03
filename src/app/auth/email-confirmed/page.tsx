@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
   title: 'Email Confirmed',
@@ -16,7 +15,7 @@ export default function Page() {
           <h1 className='text-2xl font-semibold tracking-tight'>Email confirmed</h1>
           <p className='text-muted-foreground text-sm'>Your email address is verified. You can now sign in and continue to your workspace.</p>
         </div>
-        <Button asChild className='w-full'><Link href='/auth/sign-in'>Continue to sign in</Link></Button>
+        <Link href='/auth/sign-in' className='inline-flex h-9 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80'>Continue to sign in</Link>
       </div>
     </main>
   );
