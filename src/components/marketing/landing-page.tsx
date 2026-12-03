@@ -46,7 +46,6 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 
 export default function MarketingLandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [yearly, setYearly] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const { theme, setTheme } = useTheme();
   const links = [["Features", "#features"], ["Why SemaDesk", "#about"], ["Pricing", "#pricing"], ["FAQ", "#faq"]];
