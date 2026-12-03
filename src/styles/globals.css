@@ -641,32 +641,36 @@
 }
 
 
-/* Marketing landing page motion */
-@keyframes logo-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Marketing landing page marquees — same repeated-track pattern as the source template. */
+@keyframes malcolm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 2rem)));
+  }
 }
-.logo-marquee {
-  animation: logo-marquee 36s linear infinite;
+
+.malcolm-marquee-track,
+.malcolm-marquee-track-reverse {
+  animation: malcolm-marquee var(--duration, 40s) linear infinite;
+  will-change: transform;
 }
-@keyframes testimonial-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+
+.malcolm-marquee-track-reverse {
+  animation-direction: reverse;
 }
-@keyframes testimonial-marquee-reverse {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+
+.group:hover .malcolm-marquee-track,
+.group:hover .malcolm-marquee-track-reverse {
+  animation-play-state: paused;
 }
-.testimonial-marquee {
-  animation: testimonial-marquee 48s linear infinite;
-}
-.testimonial-marquee-reverse {
-  animation: testimonial-marquee-reverse 54s linear infinite;
-}
+
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee,
-  .testimonial-marquee,
-  .testimonial-marquee-reverse {
+  .malcolm-marquee-track,
+  .malcolm-marquee-track-reverse {
     animation: none;
+    transform: none;
   }
 }
