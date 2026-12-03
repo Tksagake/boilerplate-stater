@@ -1,28 +1,20 @@
 'use client';
 
 import PageContainer from '@/components/layout/page-container';
-import { OrganizationList } from '@clerk/nextjs';
-import { workspacesInfoContent } from '@/config/infoconfig';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-export default function WorkspacesPage() {
+export default function Page() {
   return (
-    <PageContainer
-      pageTitle='Workspaces'
-      pageDescription='Manage your workspaces and switch between them'
-      infoContent={workspacesInfoContent}
-    >
-      <OrganizationList
-        appearance={{
-          elements: {
-            organizationListBox: 'space-y-2',
-            organizationPreview: 'rounded-lg border p-4 hover:bg-accent',
-            organizationPreviewMainIdentifier: 'text-lg font-semibold',
-            organizationPreviewSecondaryIdentifier: 'text-sm text-muted-foreground'
-          }
-        }}
-        afterSelectOrganizationUrl='/dashboard/workspaces/team'
-        afterCreateOrganizationUrl='/dashboard/workspaces/team'
-      />
+    <PageContainer pageTitle='Workspaces' pageDescription='Workspace administration is an application-level feature.'>
+      <Card>
+        <CardHeader>
+          <CardTitle>Application-specific setup required</CardTitle>
+          <CardDescription>This capability is not included in Supabase Auth itself.</CardDescription>
+        </CardHeader>
+        <CardContent className='text-muted-foreground text-sm'>
+          Define the database schema, membership model, authorization policies, and any billing-provider integration for your application before enabling this feature.
+        </CardContent>
+      </Card>
     </PageContainer>
   );
 }

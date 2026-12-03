@@ -12,7 +12,7 @@ This file provides essential information for AI coding agents working on this pr
 - **Language**: TypeScript 5.7
 - **Styling**: Tailwind CSS v4
 - **UI Components**: shadcn/ui (New York style)
-- **Authentication**: Clerk (with Organizations/Billing support)
+- **Authentication**: Supabase Auth (with Organizations/Billing support)
 - **Error Tracking**: Sentry
 - **Charts**: Recharts
 - **Containerization**: Docker (Node.js & Bun Dockerfiles)
@@ -53,9 +53,9 @@ The project follows a feature-based folder structure designed for scalability in
 
 ### Authentication & Authorization
 
-- Clerk for authentication and user management
-- Clerk Organizations for multi-tenant workspaces
-- Clerk Billing for subscription management (B2B)
+- Supabase Auth for authentication and user management
+- Supabase Auth Organizations for multi-tenant workspaces
+- Supabase Auth Billing for subscription management (B2B)
 - Client-side RBAC for navigation visibility
 
 ### Data & APIs
@@ -153,7 +153,7 @@ The project follows a feature-based folder structure designed for scalability in
     └── themes/            # Individual theme files
 
 /docs                      # Documentation
-│   ├── clerk_setup.md     # Clerk configuration guide
+│   ├── supabase_setup.md     # Supabase Auth configuration guide
 │   ├── nav-rbac.md        # Navigation RBAC documentation
 │   └── themes.md          # Theme customization guide
 
@@ -204,11 +204,11 @@ bun run prepare      # Install Husky hooks
 
 Copy `env.example.txt` to `.env.local` and configure:
 
-### Required for Authentication (Clerk)
+### Required for Authentication (Supabase Auth)
 
 ```env
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_...
-CLERK_SECRET_KEY=sk_...
+NEXT_PUBLIC_SUPABASE_URL=pk_...
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sk_...
 
 # Redirect URLs
 NEXT_PUBLIC_CLERK_SIGN_IN_URL="/auth/sign-in"
@@ -227,7 +227,7 @@ SENTRY_AUTH_TOKEN=sntrys_...
 NEXT_PUBLIC_SENTRY_DISABLED="false"  # Set to "true" to disable in dev
 ```
 
-**Note**: Clerk supports "keyless mode" — run `npx clerk@latest init` to provision a development instance in seconds (no account needed; keys are written to `.env.local`).
+**Note**: Supabase Auth supports "keyless mode" — run `npx clerk@latest init` to provision a development instance in seconds (no account needed; keys are written to `.env.local`).
 
 ---
 
@@ -339,7 +339,7 @@ export const navGroups: NavGroup[] = [
 
 ### Client-Side Filtering
 
-The `useFilteredNavItems()` hook in `src/hooks/use-nav.ts` filters navigation client-side using Clerk's `useOrganization()` and `useUser()` hooks. This is for UX only - actual security checks must happen server-side.
+The `useFilteredNavItems()` hook in `src/hooks/use-nav.ts` filters navigation client-side using Supabase Auth's `useOrganization()` and `useUser()` hooks. This is for UX only - actual security checks must happen server-side.
 
 ---
 
@@ -347,10 +347,10 @@ The `useFilteredNavItems()` hook in `src/hooks/use-nav.ts` filters navigation cl
 
 ### Protected Routes
 
-Dashboard routes use Clerk's middleware pattern. Pages that require organization:
+Dashboard routes use Supabase Auth's middleware pattern. Pages that require organization:
 
 ```tsx
-import { auth } from '@clerk/nextjs';
+import { auth } from '@supabase/ssr';
 import { redirect } from 'next/navigation';
 
 export default async function Page() {
@@ -362,10 +362,10 @@ export default async function Page() {
 
 ### Plan/Feature Protection
 
-Use Clerk's `<Protect>` component for client-side:
+Use Supabase Auth's `<Protect>` component for client-side:
 
 ```tsx
-import { Protect } from '@clerk/nextjs';
+import { Protect } from '@supabase/ssr';
 
 <Protect plan='pro' fallback={<UpgradePrompt />}>
   <PremiumContent />
@@ -375,7 +375,7 @@ import { Protect } from '@clerk/nextjs';
 Use `has()` function for server-side checks:
 
 ```tsx
-import { auth } from '@clerk/nextjs';
+import { auth } from '@supabase/ssr';
 
 const { has } = await auth();
 const hasFeature = has({ feature: 'premium_access' });
@@ -559,8 +559,8 @@ Canonical guide: [docs/deployment.md](./docs/deployment.md) (Vercel, production 
 
 Ensure these are set in your deployment platform:
 
-- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
-- `CLERK_SECRET_KEY`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - All `NEXT_PUBLIC_*` variables for client-side access
 - `SENTRY_*` variables if using error tracking
 
@@ -719,7 +719,7 @@ See "Theming System" section above or `docs/themes.md`.
 - Ensure using Tailwind CSS v4 syntax (`@import 'tailwindcss'`)
 - Check `postcss.config.js` uses `@tailwindcss/postcss`
 
-**Clerk keyless mode popup**
+**Supabase Auth keyless mode popup**
 
 - Run `npx clerk@latest init` to provision a dev instance in seconds (no account needed)
 - It writes keys to `.env.local`; later you can claim application or set env variables
@@ -739,7 +739,7 @@ See "Theming System" section above or `docs/themes.md`.
 ## External Documentation
 
 - [Next.js App Router](https://nextjs.org/docs/app)
-- [Clerk Next.js SDK](https://clerk.com/docs/references/nextjs)
+- [Supabase Auth Next.js SDK](https://clerk.com/docs/references/nextjs)
 - [shadcn/ui](https://ui.shadcn.com/docs)
 - [Tailwind CSS v4](https://tailwindcss.com/docs)
 - [TanStack Table](https://tanstack.com/table/latest)
