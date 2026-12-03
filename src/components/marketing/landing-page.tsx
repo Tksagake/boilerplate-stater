@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import {
@@ -39,10 +40,10 @@ const ecosystem = [
   { name: "Sleep", tag: "Last seen: 2023", mark: "Zz" },
 ];
 const teamMembers = [
-  { name: "Malcolm Sikolia", role: "Founder, Director & Everything Else", initials: "MS", detail: "Sets the direction, starts the projects and occasionally remembers to delegate." },
-  { name: "Future Malcolm", role: "Head of Delivery", initials: "FM", detail: "Has inherited an ambitious roadmap and would like present Malcolm to stop adding to it." },
-  { name: "QA Malcolm", role: "Chief Pixel Inspector", initials: "QA", detail: "Will notice the 2px misalignment, the broken hover state and the missing loading skeleton." },
-  { name: "Sleep", role: "Former Strategic Partner", initials: "Zz", detail: "Relationship currently on pause. Last seen waiting for one final commit." },
+  { name: "Malcolm Sikolia", role: "Founder, Director & Everything Else", image: "/sikolia/ceo.png", detail: "Sets the direction, starts the projects and occasionally remembers to delegate." },
+  { name: "Future Malcolm", role: "Head of Delivery", image: "/sikolia/futureme.png", detail: "Has inherited an ambitious roadmap and would like present Malcolm to stop adding to it." },
+  { name: "QA Malcolm", role: "Chief Pixel Inspector", image: "/sikolia/qs.png", detail: "Will notice the 2px misalignment, the broken hover state and the missing loading skeleton." },
+  { name: "Sleep", role: "Former Strategic Partner", image: "/sikolia/zzz.png", detail: "Relationship currently on pause. Last seen waiting for one final commit." },
 ];
 const testimonials = [
   { name: "Future Malcolm", handle: "@futuremalcolm", quote: "I have reviewed the roadmap. It is ambitious. I have requested that present Malcolm stop adding things to it." },
@@ -195,7 +196,7 @@ export default function MarketingLandingPage() {
       <section id="team" className="bg-muted/25 px-5 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow="The people behind the operation" title="Meet our Amazing team." description="A lean, highly specialised team. Some members are more theoretical than others." />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{teamMembers.map((member,i)=><motion.article key={member.name} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.55,delay:i*.12}} whileHover={{y:-8}} className="group rounded-2xl border bg-card p-6 text-center shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"><div className="mx-auto mb-5 grid size-28 place-items-center rounded-full border-4 border-background bg-gradient-to-br from-primary/20 via-primary/10 to-muted text-2xl font-bold tracking-tight text-primary shadow-inner transition-transform duration-500 group-hover:rotate-3 group-hover:scale-105">{member.initials}</div><h3 className="text-lg font-bold tracking-tight">{member.name}</h3><p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary">{member.role}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{member.detail}</p></motion.article>)}</div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{teamMembers.map((member,i)=><motion.article key={member.name} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.55,delay:i*.12}} whileHover={{y:-8}} className="group rounded-2xl border bg-card p-6 text-center shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary/10"><div className="relative mx-auto mb-5 size-28 overflow-hidden rounded-full border-4 border-background bg-muted shadow-inner transition-transform duration-500 group-hover:rotate-3 group-hover:scale-105"><Image src={member.image} alt={member.name} fill sizes="112px" className="object-cover" /></div><h3 className="text-lg font-bold tracking-tight">{member.name}</h3><p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary">{member.role}</p><p className="mt-4 text-sm leading-6 text-muted-foreground">{member.detail}</p></motion.article>)}</div>
           <p className="mt-8 text-center text-xs text-muted-foreground">Team size: technically four. Payroll department: still investigating.</p>
         </div>
       </section>
