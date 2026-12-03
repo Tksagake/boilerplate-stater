@@ -39,7 +39,7 @@ export default function SignUpViewPage() {
       window.location.assign('/dashboard/overview');
       return;
     }
-    setMessage('Check your email for a confirmation link to finish creating your account.');
+    window.location.assign(`/auth/check-email?email=${encodeURIComponent(email)}`);
   }
 
   return (
