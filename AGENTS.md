@@ -12,7 +12,7 @@ This file provides essential information for AI coding agents working on this pr
 - **Language**: TypeScript 5.7
 - **Styling**: Tailwind CSS v4
 - **UI Components**: shadcn/ui (New York style)
-- **Authentication**: Supabase Auth (with Organizations/Billing support)
+- **Authentication**: Supabase Auth with email/password and cookie-based SSR sessions
 - **Error Tracking**: Sentry
 - **Charts**: Recharts
 - **Containerization**: Docker (Node.js & Bun Dockerfiles)
@@ -53,9 +53,9 @@ The project follows a feature-based folder structure designed for scalability in
 
 ### Authentication & Authorization
 
-- Supabase Auth for authentication and user management
-- Supabase Auth Organizations for multi-tenant workspaces
-- Supabase Auth Billing for subscription management (B2B)
+- Supabase Auth for authentication and session management
+- Application-owned membership tables for multi-tenant workspaces (when implemented)
+- Billing integration is application-specific and requires a billing provider
 - Client-side RBAC for navigation visibility
 
 ### Data & APIs
@@ -334,7 +334,7 @@ export const navGroups: NavGroup[] = [
 
 ### Client-Side Filtering
 
-The `useFilteredNavItems()` hook in `src/hooks/use-nav.ts` filters navigation client-side using Supabase Auth's `useOrganization()` and `useUser()` hooks. This is for UX only - actual security checks must happen server-side.
+The `useFilteredNavItems()` hook currently returns configured items unchanged. Add client-side filtering only as a presentation convenience after defining trusted application roles and memberships. Enforce authorization on the server and with Row Level Security.
 
 ---
 
