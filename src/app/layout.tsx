@@ -20,23 +20,23 @@ export const metadata: Metadata = {
     ? { metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL) }
     : {}),
   title: {
-    default: 'SemaDesk — Customer work, made clearer',
-    template: '%s | SemaDesk'
+    default: 'Malcolm Sikolia — Multidisciplinary Professional',
+    template: '%s | Malcolm Sikolia'
   },
   description:
-    'A clearer workspace for customer relationships, conversations, follow-ups and the teams behind them.',
+    'Composer, educator, founder and software builder. A multidisciplinary professional with an ambitious backlog and an unreasonable number of browser tabs.',
   openGraph: {
-    title: 'SemaDesk — Customer work, made clearer',
+    title: 'Malcolm Sikolia — Multidisciplinary Professional',
     description:
-      'A clearer workspace for customer relationships, conversations, follow-ups and the teams behind them.',
-    siteName: 'SemaDesk',
+      'Composer, educator, founder and software builder. A multidisciplinary professional with an ambitious backlog and an unreasonable number of browser tabs.',
+    siteName: 'Malcolm Sikolia',
     type: 'website'
   },
   twitter: {
     card: 'summary',
-    title: 'SemaDesk — Customer work, made clearer',
+    title: 'Malcolm Sikolia — Multidisciplinary Professional',
     description:
-      'A clearer workspace for customer relationships, conversations, follow-ups and the teams behind them.'
+      'Composer, educator, founder and software builder. A multidisciplinary professional with an ambitious backlog and an unreasonable number of browser tabs.'
   }
 };
 
