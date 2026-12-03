@@ -9,7 +9,7 @@ export const workspacesInfoContent: InfobarContent = {
         'This route is an extension point. Define your workspace tables, memberships, access policies, and workspace-switching behavior before enabling it.',
       links: [
         {
-          title: 'your application's workspace model Documentation',
+          title: "Your application’s workspace model documentation",
           url: 'https://supabase.com/docs/guides/database/postgres/row-level-security'
         }
       ]
@@ -43,7 +43,7 @@ export const workspacesInfoContent: InfobarContent = {
         "Enforce tenant isolation with server-side authorization and database Row Level Security.",
       links: [
         {
-          title: 'your application's workspace model Documentation',
+          title: "Your application’s workspace model documentation",
           url: 'https://supabase.com/docs/guides/database/postgres/row-level-security'
         }
       ]
@@ -60,7 +60,7 @@ export const teamInfoContent: InfobarContent = {
         "This route is an extension point for team membership, invitations, roles, and workspace security settings.",
       links: [
         {
-          title: 'your application's workspace model Documentation',
+          title: "Your application’s workspace model documentation",
           url: 'https://supabase.com/docs/guides/database/postgres/row-level-security'
         }
       ]
@@ -77,7 +77,7 @@ export const teamInfoContent: InfobarContent = {
         'Define roles and permissions in application-owned tables or trusted server-managed claims, then enforce them in database policies and server-side actions.',
       links: [
         {
-          title: 'your application's workspace model Documentation',
+          title: "Your application’s workspace model documentation",
           url: 'https://supabase.com/docs/guides/database/postgres/row-level-security'
         }
       ]
