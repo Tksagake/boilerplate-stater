@@ -338,43 +338,13 @@ The `useFilteredNavItems()` hook currently returns configured items unchanged. A
 
 ---
 
-## Authentication Patterns
+## Authentication & Authorization
 
-### Protected Routes
-
-Dashboard routes use Supabase Auth's middleware pattern. Pages that require organization:
-
-```tsx
-import { auth } from '@supabase/ssr';
-import { redirect } from 'next/navigation';
-
-export default async function Page() {
-  const { orgId } = await auth();
-  if (!orgId) redirect('/dashboard/workspaces');
-  // ...
-}
-```
-
-### Plan/Feature Protection
-
-Use Supabase Auth's `<Protect>` component for client-side:
-
-```tsx
-import { Protect } from '@supabase/ssr';
-
-<Protect plan='pro' fallback={<UpgradePrompt />}>
-  <PremiumContent />
-</Protect>;
-```
-
-Use `has()` function for server-side checks:
-
-```tsx
-import { auth } from '@supabase/ssr';
-
-const { has } = await auth();
-const hasFeature = has({ feature: 'premium_access' });
-```
+- Supabase Auth provides email/password authentication and cookie-backed sessions through `@supabase/ssr`.
+- Use `src/lib/supabase/client.ts` in Client Components and `src/lib/supabase/server.ts` in Server Components, Server Actions, and Route Handlers.
+- `src/proxy.ts` refreshes sessions with `auth.getClaims()`; protected dashboard routes verify the current user with `auth.getUser()`.
+- Supabase Auth does not provide organizations, team memberships, billing plans, or application roles. Model those concepts in application tables and enforce access with Row Level Security and server-side checks.
+- Never use editable `user_metadata` as an authorization source. Use server-managed `app_metadata` claims or database-backed role and membership records.
 
 ---
 
