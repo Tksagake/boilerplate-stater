@@ -72,7 +72,6 @@ The project follows a feature-based folder structure designed for scalability in
 
 - ESLint 8.x with Next.js core-web-vitals config
 - Prettier 3.x with prettier-plugin-tailwindcss
-- Husky for git hooks
 - lint-staged for pre-commit formatting
 
 ---
@@ -194,9 +193,6 @@ bun run typecheck    # tsc --noEmit
 bun run format       # Format with Prettier
 bun run format:check # Check formatting
 
-# Git hooks
-bun run prepare      # Install Husky hooks
-```
 
 ---
 
