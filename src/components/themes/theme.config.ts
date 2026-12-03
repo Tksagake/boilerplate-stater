@@ -18,10 +18,6 @@ export const THEMES = [
     value: 'vercel'
   },
   {
-    name: 'Light Green',
-    value: 'light-green'
-  },
-  {
     name: 'Astro Vista',
     value: 'astro-vista'
   },
