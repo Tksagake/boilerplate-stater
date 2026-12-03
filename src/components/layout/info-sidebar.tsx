@@ -21,12 +21,7 @@ const defaultData = {
     {
       title: 'Getting Started',
       description: 'Learn how to get started with this application.',
-      links: [
-        {
-          title: 'Installation Guide',
-          url: '#'
-        }
-      ]
+      links: []
     }
   ]
 };
