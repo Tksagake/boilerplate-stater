@@ -111,19 +111,19 @@ export default function MarketingLandingPage() {
             transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.8 }}
             className="mx-auto mt-2 border"
           >
-            <div className="relative flex flex-wrap items-center justify-between gap-4 py-2.5">
+            <div className={`relative flex flex-wrap items-center justify-between gap-2 py-2.5 ${isScrolled ? "lg:gap-1" : "lg:gap-4"}`}>
               <div className="flex w-full items-center justify-between lg:w-auto">
-                <Link href="/" className="flex items-center gap-2.5" aria-label="Malcolm Sikolia home">
+                <Link href="/" className={`flex min-w-0 items-center ${isScrolled ? "gap-1.5" : "gap-2.5"}`} aria-label="Malcolm Sikolia home">
                   <motion.span animate={{ rotate: isScrolled ? -4 : 0, scale: isScrolled ? 0.94 : 1 }} transition={{ type: "spring", stiffness: 300, damping: 20 }} className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground"><IconMessageCircle size={21} stroke={2.2} /></motion.span>
-                  <span className="text-lg font-bold tracking-tight">Malcolm Sikolia<span className="text-primary">.</span></span>
+                  <span className={`whitespace-nowrap font-bold tracking-tight transition-all ${isScrolled ? "text-sm xl:text-base" : "text-lg"}`}>Malcolm Sikolia<span className="text-primary">.</span></span>
                 </Link>
                 <button onClick={() => setMenuOpen(!menuOpen)} className="grid size-9 place-items-center rounded-full transition hover:bg-muted lg:hidden" aria-label="Toggle navigation">{menuOpen ? <IconX /> : <IconMenu2 />}</button>
               </div>
-              <div className="absolute inset-0 m-auto hidden size-fit lg:block"><ul className="flex items-center gap-7">{links.map(([label, href]) => <li key={href}><a href={href} className="text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground">{label}</a></li>)}</ul></div>
-              <div className="hidden items-center gap-2 lg:flex">
-                <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle colour theme" className="grid size-9 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground">{theme === "dark" ? <IconSun size={19} /> : <IconMoon size={19} />}</button>
-                <Link href="/auth/sign-in" className="rounded-full px-4 py-2 text-sm font-medium transition hover:bg-muted">Log in</Link>
-                <Link href="/auth/sign-up" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:opacity-90">Get started <IconArrowUpRight size={16} /></Link>
+              <div className="hidden min-w-0 flex-1 justify-center lg:flex"><ul className={`flex items-center ${isScrolled ? "gap-3 xl:gap-4" : "gap-7"}`}>{links.map(([label, href]) => <li key={href}><a href={href} className={`whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-foreground ${isScrolled ? "text-[11px] xl:text-xs" : "text-sm"}`}>{isScrolled && label === "Operating system" ? "System" : label}</a></li>)}</ul></div>
+              <div className={`hidden shrink-0 items-center lg:flex ${isScrolled ? "gap-0.5" : "gap-2"}`}>
+                <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label="Toggle colour theme" className={`grid place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground ${isScrolled ? "size-8" : "size-9"}`}>{theme === "dark" ? <IconSun size={19} /> : <IconMoon size={19} />}</button>
+                <Link href="/auth/sign-in" className={`rounded-full py-2 font-medium transition hover:bg-muted ${isScrolled ? "px-2.5 text-xs" : "px-4 text-sm"}`}>Log in</Link>
+                <Link href="/auth/sign-up" className={`inline-flex items-center gap-1 rounded-full bg-primary py-2 font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:opacity-90 ${isScrolled ? "px-2.5 text-xs" : "px-4 text-sm"}`}>Get started <IconArrowUpRight size={16} /></Link>
               </div>
             </div>
             <AnimatePresence initial={false}>
