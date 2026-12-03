@@ -26,8 +26,7 @@
 
 A free, open source (MIT) admin dashboard starter built with Next.js 16, shadcn/ui on Base UI primitives, TypeScript, and Tailwind CSS v4.
 
-Every feature is a working, production-ready implementation, not static demo UI. Tables search, filter, sort, and paginate for real. Forms validate and mutate with cache invalidation.
-Email/password authentication and cookie-backed sessions are integrated with Supabase Auth. Workspace and billing pages are application-specific extension points.
+Core dashboard, data-table, and form patterns are implemented rather than static UI. Email/password authentication and cookie-backed sessions are integrated with Supabase Auth. Workspace, team, and billing pages are clearly marked extension points for application-specific schemas and providers.
 
 Clone it, strip what you don't need with the built-in cleanup script, and start building on patterns you'd write yourself. It works well as a base for SaaS apps, internal tools, and admin panels.
 
@@ -123,8 +122,8 @@ src/
 │   │   ├── chat/                  # Messaging page
 │   │   ├── ai-chat/               # AI chat streaming demo
 │   │   ├── notifications/         # Notifications page
-│   │   ├── workspaces/            # Org management & teams
-│   │   ├── billing/               # Billing & plans
+│   │   ├── workspaces/            # Workspace and team extension points
+│   │   ├── billing/               # Billing extension point
 │   │   ├── profile/               # User profile
 │   │   └── exclusive/             # Plan-gated page
 │   └── api/                       # API routes
@@ -203,10 +202,10 @@ Run `bun run cleanup --help` for all options (with npm, pass flags after `--`: `
 ## FAQ
 
 **Is it production ready?**
-Yes. Every feature is a complete, working implementation: authentication, CRUD flows, table search/filter/sort/pagination, and form validation with mutations all function end-to-end. It's a starting point for real applications, not a visual mockup.
+The dashboard, table, form, and authentication foundations are implemented. Workspace membership, team administration, billing, and subscription entitlements require application-specific data models and integrations.
 
 **How is this different from other dashboard templates?**
-Most dashboard templates are static demo boilerplates: screens that look finished but need rebuilding once you wire in real data. Here the tables, forms, auth, organizations, and billing all work end-to-end, the implementations follow official TanStack and Next.js patterns, and a cleanup script keeps the base minimal so you tweak it to your use case instead of deleting code.
+The starter includes working table and form patterns, Supabase Auth integration, and a feature cleanup script. Workspace, team, and billing capabilities remain explicit extension points rather than assumed product models.
 
 **Is it free for commercial use?**
 Yes. MIT-licensed and free for both personal and commercial projects: no paid tier, no license keys.

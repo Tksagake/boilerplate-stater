@@ -90,8 +90,8 @@ The project follows a feature-based folder structure designed for scalability in
 │   │   ├── chat/          # Messaging page
 │   │   ├── ai-chat/       # AI chat streaming demo
 │   │   ├── notifications/ # Notifications page
-│   │   ├── workspaces/    # Organization management
-│   │   ├── billing/       # Subscription billing
+│   │   ├── workspaces/    # Workspace and team extension points
+│   │   ├── billing/       # Billing extension point
 │   │   ├── exclusive/     # Pro plan feature example
 │   │   └── profile/       # User profile
 │   ├── api/               # API routes (if any)

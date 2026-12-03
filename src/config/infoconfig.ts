@@ -6,7 +6,7 @@ export const workspacesInfoContent: InfobarContent = {
     {
       title: 'Overview',
       description:
-        'The Workspaces page allows you to manage your workspaces and switch between them. This feature is powered by your application's workspace model, which enables multi-tenant workspace management. You can view all available workspaces, create new ones, and switch your active workspace.',
+        'This route is an extension point. Define your workspace tables, memberships, access policies, and workspace-switching behavior before enabling it.',
       links: [
         {
           title: 'your application's workspace model Documentation',
@@ -17,7 +17,7 @@ export const workspacesInfoContent: InfobarContent = {
     {
       title: 'Creating Workspaces',
       description:
-        'To create a new workspace, click the "Create Organization" button. You will be prompted to enter a workspace name and configure initial settings. Once created, you can switch to the new workspace and start managing it.',
+        'Implement workspace creation with your application's own schema and authorization rules.',
       links: [
         {
           title: 'Multi-tenant Authentication Guide',
@@ -28,19 +28,19 @@ export const workspacesInfoContent: InfobarContent = {
     {
       title: 'Switching Workspaces',
       description:
-        'You can switch between workspaces by clicking on a workspace in the list. The selected workspace becomes your active organization context, and all organization-specific features will use this workspace.',
+        'Implement workspace switching only after defining how the active workspace is represented and verified on the server.',
       links: []
     },
     {
       title: 'Workspace Features',
       description:
-        'Each workspace operates independently with its own team members, roles, permissions, and billing. This allows you to manage multiple projects or teams within a single account while keeping their data and settings separate.',
+        'A multi-tenant implementation needs explicit membership tables, tenant-scoped queries, and Row Level Security policies.',
       links: []
     },
     {
       title: 'Server-Side Permission Checks',
       description:
-        "This application follows your application's recommended patterns for multi-tenant authentication. Server-side permission checks ensure that users can only access resources for their active organization.",
+        "Enforce tenant isolation with server-side authorization and database Row Level Security.",
       links: [
         {
           title: 'your application's workspace model Documentation',
@@ -57,7 +57,7 @@ export const teamInfoContent: InfobarContent = {
     {
       title: 'Overview',
       description:
-        "The Team Management page allows you to manage your workspace team, including members, roles, security settings, and more. This page provides comprehensive organization management through your application's OrganizationProfile component.",
+        "This route is an extension point for team membership, invitations, roles, and workspace security settings.",
       links: [
         {
           title: 'your application's workspace model Documentation',
@@ -68,13 +68,13 @@ export const teamInfoContent: InfobarContent = {
     {
       title: 'Managing Team Members',
       description:
-        'You can add, remove, and manage team members from this page. Invite new members by email, assign roles, and control their access levels. Each member can have different permissions based on their role.',
+        'Implement member invitations and role management using your chosen data model and email provider.',
       links: []
     },
     {
       title: 'Roles and Permissions',
       description:
-        'Configure default roles and permissions in the application administration under Organizations settings. Roles define what actions team members can perform within the workspace. Common roles include admin, member, and custom roles you define.',
+        'Define roles and permissions in application-owned tables or trusted server-managed claims, then enforce them in database policies and server-side actions.',
       links: [
         {
           title: 'your application's workspace model Documentation',
@@ -97,7 +97,7 @@ export const teamInfoContent: InfobarContent = {
     {
       title: 'Navigation RBAC System',
       description:
-        'The application includes a fully client-side navigation filtering system using the `useNav` hook. It supports `requireOrg`, `permission`, and `role` checks for instant access control. Navigation items are configured in `src/config/nav-config.ts` with `access` properties.',
+        'The navigation hook currently passes configured items through unchanged. Add presentation-only filtering after defining trusted application roles and memberships.',
       links: []
     }
   ]
@@ -109,7 +109,7 @@ export const billingInfoContent: InfobarContent = {
     {
       title: 'Overview',
       description:
-        "The Billing page allows you to manage your organization's subscription and usage limits. Plans and subscriptions are managed through your billing provider for B2B, which provides organization-level subscription management with integrated Stripe payment processing.",
+        "This route is an extension point. Select a billing provider and define subscription ownership, plans, entitlements, and webhook handling.",
       links: [
         {
           title: 'your billing provider Documentation',
@@ -120,7 +120,7 @@ export const billingInfoContent: InfobarContent = {
     {
       title: 'Available Plans',
       description:
-        'View and subscribe to available plans through the pricing table. Plans are created and managed in the application administration. Toggle "Publicly available" on plans to show them in the pricing table. Common plans include free, pro, and team tiers.',
+        'Define plans and checkout flows through your chosen billing provider.',
       links: [
         {
           title: 'application administration - Plans',
@@ -131,25 +131,25 @@ export const billingInfoContent: InfobarContent = {
     {
       title: 'Plan Features',
       description:
-        'Each plan can include specific features that unlock functionality in the application. Features are added to plans in the application administration and can be checked in code using the `has()` function with `feature` checks.',
+        'Represent subscription entitlements in your application data model and verify them on the server.',
       links: []
     },
     {
       title: 'Access Control',
       description:
-        'Plans and features are used for access control throughout the application. Server-side checks use the `has()` function to verify plan or feature access. Client-side protection uses the `<Show>` component to conditionally render content based on subscription status.',
+        'Verify subscription status and entitlements server-side. Client-side visibility checks are UX only.',
       links: []
     },
     {
       title: 'Billing Cost Structure',
       description:
-        "your billing provider costs 0.7% per transaction, plus transaction fees paid directly to Stripe. your billing provider is not the same as Stripe Billing - plans and pricing are managed through the application administration and won't sync with existing Stripe products. Your chosen billing provider handles payment processing.",
+        "Fees, payment processing, and product synchronization depend on the billing provider you choose. Review its current pricing and integration model.",
       links: []
     },
     {
       title: 'Setup Requirements',
       description:
-        "To enable billing, navigate to Billing Settings in the application administration and enable billing for your application. Choose between your application's development gateway (for testing) or your own Stripe account (for production). Note: A Stripe account created for development cannot be used for production.",
+        "Follow your selected provider's setup guide and configure webhook secrets as server-only environment variables.",
       links: [
         {
           title: 'Billing Settings',
@@ -160,7 +160,7 @@ export const billingInfoContent: InfobarContent = {
     {
       title: 'Beta Status',
       description:
-        'Billing is currently in Beta and its APIs are experimental and may undergo breaking changes. To mitigate potential disruptions, we recommend pinning your SDK and `application SDK` package versions.',
+        'Pin and review your billing provider SDK version as part of your dependency update process.',
       links: []
     }
   ]

@@ -6,9 +6,8 @@ import { NavGroup } from '@/types';
  * This configuration is used for both the sidebar navigation and Cmd+K bar.
  * Items are organized into groups, each rendered with a SidebarGroupLabel.
  *
- * RBAC Access Control:
- * Each navigation item can have an `access` property that controls visibility
- * based on permissions, plans, features, roles, and organization context.
+ * Access metadata is reserved for application-specific navigation filtering.
+ * The current hook passes items through unchanged; this metadata is not security.
  *
  * Examples:
  *
