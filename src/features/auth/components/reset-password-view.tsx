@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -10,11 +9,11 @@ import { createClient } from '@/lib/supabase/client';
 import { InteractiveGridPattern } from './interactive-grid';
 
 export default function ResetPasswordViewPage() {
-  const router = useRouter();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUpdated, setIsUpdated] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,8 +30,22 @@ export default function ResetPasswordViewPage() {
       setError(updateError.message);
       return;
     }
-    router.replace('/auth/sign-in?password_updated=true');
-    router.refresh();
+    setIsUpdated(true);
+  }
+
+  if (isUpdated) {
+    return (
+      <main className='flex min-h-screen items-center justify-center p-6'>
+        <div className='w-full max-w-md space-y-5 text-center'>
+          <div className='mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary'>✓</div>
+          <div className='space-y-2'>
+            <h1 className='text-2xl font-semibold tracking-tight'>Password updated</h1>
+            <p className='text-muted-foreground text-sm'>Your password has been changed successfully. Sign in with your new password.</p>
+          </div>
+          <Link href='/auth/sign-in' className='inline-flex h-9 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80'>Continue to sign in</Link>
+        </div>
+      </main>
+    );
   }
 
   return (
