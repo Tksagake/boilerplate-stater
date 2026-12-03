@@ -268,12 +268,12 @@ The project uses a sophisticated multi-theme system with 10 built-in themes:
 - `claude`
 - `discord`
 - `supabase`
-- `mono`
-- `notebook`
 - `light-green`
-- `zen`
 - `astro-vista`
 - `whatsapp`
+- `meta`
+- `vivace`
+- `nzumari`
 
 ### Theme Files
 
