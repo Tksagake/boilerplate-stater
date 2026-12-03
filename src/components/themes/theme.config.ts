@@ -22,20 +22,8 @@ export const THEMES = [
     value: 'vercel'
   },
   {
-    name: 'Mono',
-    value: 'mono'
-  },
-  {
-    name: 'Notebook',
-    value: 'notebook'
-  },
-  {
     name: 'Light Green',
     value: 'light-green'
-  },
-  {
-    name: 'Zen',
-    value: 'zen'
   },
   {
     name: 'Astro Vista',
@@ -44,5 +32,17 @@ export const THEMES = [
   {
     name: 'WhatsApp',
     value: 'whatsapp'
+  },
+  {
+    name: 'Meta',
+    value: 'meta'
+  },
+  {
+    name: 'Vivace',
+    value: 'vivace'
+  },
+  {
+    name: 'Nzumari',
+    value: 'nzumari'
   }
 ];
