@@ -55,7 +55,6 @@ Most dashboard templates are static demo boilerplates: screens that look finishe
 - Forms - [TanStack Form](https://tanstack.com/form) + [Zod](https://zod.dev)
 - Command+K interface - [kbar](https://kbar.vercel.app/)
 - Linter / Formatter - [OxLint](https://oxc.rs/docs/guide/usage/linter) • [Oxfmt](https://oxc.rs/docs/guide/usage/formatter)
-- Pre-commit hooks - [Husky](https://typicode.github.io/husky/)
 - Themes - [tweakcn](https://tweakcn.com/)
 
 _Looking for a TanStack Start version? Here's the [repo](https://git.new/tanstack-start-dashboard)._
