@@ -86,9 +86,9 @@
   --sidebar-accent-foreground: oklch(0.96 0.015 88);
   --sidebar-border: oklch(0.32 0.035 160);
   --sidebar-ring: oklch(0.76 0.09 82);
-  --font-sans: Geist, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: Geist Mono, monospace;
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-serif: var(--font-playfair-display), Georgia, serif;
+  --font-mono: var(--font-fira-code), monospace;
   --radius: 0.5rem;
   --shadow-x: 0px;
   --shadow-y: 1px;
